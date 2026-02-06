@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat Facts Explorer - Test Cases</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Cat Facts Explorer - Test Cases</h1>
+
+        <div class="summary">
+            <h2>Test Summary</h2>
+            <p>Click "Run All Tests" to execute all test cases</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalTests">8</div>
+                    <div class="stat-label">Total Tests</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="passedTests">0</div>
+                    <div class="stat-label">Passed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="failedTests">0</div>
+                    <div class="stat-label">Failed</div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn btn-primary run-all-tests-btn" onclick="runAllTests()">▶️ Run All Tests</button>
+
+        <!-- Normal Test Cases -->
+        <div class="test-section">
+            <h2>✅ Normal Test Cases</h2>
+
+            <div class="test-case">
+                <h3>Test Case 1: Get Random Cat Fact</h3>
+                <p><strong>Description:</strong> Fetch a single random cat fact from the API</p>
+                <p><strong>Expected Result:</strong> Should return a fact object with text property</p>
+                <div class="test-code">const fact = await CatFactsAPI.getRandomFact();
+console.log(fact.text); // Should display cat fact</div>
+                <button class="test-btn" onclick="runTest(1)">Run Test 1</button>
+                <div class="test-result pending" id="result1">
+                    ⏳ Test not run yet
+                </div>
+            </div>
+
+            <div class="test-case">
+                <h3>Test Case 2: Get Multiple Cat Facts</h3>
+                <p><strong>Description:</strong> Fetch 5 random cat facts at once</p>
+                <p><strong>Expected Result:</strong> Should return array of 5 fact objects</p>
+                <div class="test-code">const facts = await CatFactsAPI.getMultipleFacts(5);
+console.log(facts.length); // Should be 5</div>
+                <button class="test-btn" onclick="runTest(2)">Run Test 2</button>
+                <div class="test-result pending" id="result2">
+                    ⏳ Test not run yet
+                </div>
+            </div>
+
+            <div class="test-case">
+                <h3>Test Case 3: Get All Facts</h3>
+                <p><strong>Description:</strong> Retrieve cat facts from the database</p>
+                <p><strong>Expected Result:</strong> Should return array of facts (100 or more)</p>
+                <div class="test-code">const allFacts = await CatFactsAPI.getAllFacts();
+console.log(allFacts.length); // Should be >= 100</div>
+                <button class="test-btn" onclick="runTest(3)">Run Test 3</button>
+                <div class="test-result pending" id="result3">
+                    ⏳ Test not run yet
+                </div>
+            </div>
+
+            <div class="test-case">
+                <h3>Test Case 4: Search Facts by Keyword</h3>
+                <p><strong>Description:</strong> Search for facts containing the word "cat"</p>
+                <p><strong>Expected Result:</strong> Should return array of matching facts</p>
+                <div class="test-code">const results = await CatFactsAPI.searchFacts('cat');
+console.log(results.length); // Should be > 0</div>
+                <button class="test-btn" onclick="runTest(4)">Run Test 4</button>
+                <div class="test-result pending" id="result4">
+                    ⏳ Test not run yet
+                </div>
+            </div>
+        </div>
+
+        <!-- Edge Test Cases -->
+        <div class="test-section">
+            <h2>⚠️ Edge Test Cases</h2>
+
+            <div class="test-case">
+                <h3>Test Case 5: Invalid Amount Parameter</h3>
+                <p><strong>Description:</strong> Request 1000 facts (exceeds maximum of 500)</p>
+                <p><strong>Expected Result:</strong> Should throw error about amount range</p>
+                <div class="test-code">try {
+    await CatFactsAPI.getMultipleFacts(1000);
+} catch (error) {
+    console.log(error.message); // "Amount must be between 1 and 500"
+}</div>
+                <button class="test-btn" onclick="runTest(5)">Run Test 5</button>
+                <div class="test-result pending" id="result5">
+                    ⏳ Test not run yet
+                </div>
+            </div>
+
+            <div class="test-case">
+                <h3>Test Case 6: Empty Search Keyword</h3>
+                <p><strong>Description:</strong> Attempt to search with empty string</p>
+                <p><strong>Expected Result:</strong> Should throw validation error</p>
+                <div class="test-code">try {
+    await CatFactsAPI.searchFacts('');
+} catch (error) {
+    console.log(error.message); // "Search keyword cannot be empty"
+}</div>
+                <button class="test-btn" onclick="runTest(6)">Run Test 6</button>
+                <div class="test-result pending" id="result6">
+                    ⏳ Test not run yet
+                </div>
+            </div>
+
+            <div class="test-case">
+                <h3>Test Case 7: Search with No Results</h3>
+                <p><strong>Description:</strong> Search for a keyword that doesn't exist in any facts</p>
+                <p><strong>Expected Result:</strong> Should throw error indicating no results found</p>
+                <div class="test-code">try {
+    await CatFactsAPI.searchFacts('xyzzzzinvalidkeyword123');
+} catch (error) {
+    console.log(error.message); // Should mention no facts found
+}</div>
+                <button class="test-btn" onclick="runTest(7)">Run Test 7</button>
+                <div class="test-result pending" id="result7">
+                    ⏳ Test not run yet
+                </div>
+            </div>
+
+            <div class="test-case">
+                <h3>Test Case 8: Fact Validation</h3>
+                <p><strong>Description:</strong> Test the fact validation function with valid and invalid data</p>
+                <p><strong>Expected Result:</strong> Should correctly identify valid and invalid facts</p>
+                <div class="test-code">const validFact = { text: 'Cats are awesome', _id: '123' };
+const invalidFacts = [{ text: '' }, { _id: '456' }, null];
+// Validate each one</div>
+                <button class="test-btn" onclick="runTest(8)">Run Test 8</button>
+                <div class="test-result pending" id="result8">
+                    ⏳ Test not run yet
+                </div>
+            </div>
+        </div>
+
+        <div class="test-tip">
+            <p class="tip-text">
+                💡 <strong>Tip:</strong> Open browser console (F12) to see detailed test output and API responses
+            </p>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script>
+        let testResults = {
+            total: 8,
+            passed: 0,
+            failed: 0
+        };
+
+        /**
+         * Run all tests sequentially
+         */
+        async function runAllTests() {
+            console.log('🧪 Running all Cat Facts API tests...\n');
+            testResults = { total: 8, passed: 0, failed: 0 };
+            
+            for (let i = 1; i <= 8; i++) {
+                await runTest(i);
+                await new Promise(resolve => setTimeout(resolve, 500));
+            }
+            
+            updateSummary();
+            console.log('\n✅ All tests completed!');
+            console.log(`Passed: ${testResults.passed}/${testResults.total}`);
+            console.log(`Failed: ${testResults.failed}/${testResults.total}`);
+        }
+
+        /**
+         * Run individual test
+         */
+        async function runTest(testNumber) {
+            const resultDiv = document.getElementById(`result${testNumber}`);
+            resultDiv.className = 'test-result pending';
+            resultDiv.textContent = '⏳ Running...';
+            
+            try {
+                let result;
+                
+                switch (testNumber) {
+                    case 1:
+                        result = await testRandomFact();
+                        break;
+                    case 2:
+                        result = await testMultipleFacts();
+                        break;
+                    case 3:
+                        result = await testAllFacts();
+                        break;
+                    case 4:
+                        result = await testSearchFacts();
+                        break;
+                    case 5:
+                        result = await testInvalidAmount();
+                        break;
+                    case 6:
+                        result = await testEmptySearch();
+                        break;
+                    case 7:
+                        result = await testNoResults();
+                        break;
+                    case 8:
+                        result = await testFactValidation();
+                        break;
+                }
+                
+                if (result.pass) {
+                    resultDiv.className = 'test-result pass';
+                    resultDiv.innerHTML = `✅ PASSED<pre>${result.message}</pre>`;
+                    testResults.passed++;
+                } else {
+                    resultDiv.className = 'test-result fail';
+                    resultDiv.innerHTML = `❌ FAILED<pre>${result.message}</pre>`;
+                    testResults.failed++;
+                }
+                
+            } catch (error) {
+                resultDiv.className = 'test-result fail';
+                resultDiv.innerHTML = `❌ FAILED<pre>Unexpected error: ${error.message}</pre>`;
+                testResults.failed++;
+            }
+            
+            updateSummary();
+        }
+
+        // Test Case 1: Random Fact
+        async function testRandomFact() {
+            try {
+                const fact = await CatFactsAPI.getRandomFact();
+                
+                if (fact && fact.text && fact.text.length > 0) {
+                    return {
+                        pass: true,
+                        message: `Successfully fetched random fact:\n"${fact.text.substring(0, 100)}${fact.text.length > 100 ? '...' : ''}"`
+                    };
+                } else {
+                    return { pass: false, message: 'Invalid fact format' };
+                }
+            } catch (error) {
+                return { pass: false, message: error.message };
+            }
+        }
+
+        // Test Case 2: Multiple Facts
+        async function testMultipleFacts() {
+            try {
+                const facts = await CatFactsAPI.getMultipleFacts(5);
+                
+                if (Array.isArray(facts) && facts.length === 5) {
+                    return {
+                        pass: true,
+                        message: `Successfully fetched 5 facts\nFirst fact: "${facts[0].text.substring(0, 80)}..."`
+                    };
+                } else {
+                    return { pass: false, message: `Expected 5 facts, got ${facts.length}` };
+                }
+            } catch (error) {
+                return { pass: false, message: error.message };
+            }
+        }
+
+        // Test Case 3: All Facts - FIXED to accept >= 100
+        async function testAllFacts() {
+            try {
+                const allFacts = await CatFactsAPI.getAllFacts();
+                
+                if (Array.isArray(allFacts) && allFacts.length >= 100) {
+                    return {
+                        pass: true,
+                        message: `Successfully fetched ${allFacts.length} total facts from database`
+                    };
+                } else {
+                    return { pass: false, message: `Expected >= 100 facts, got ${allFacts.length}` };
+                }
+            } catch (error) {
+                return { pass: false, message: error.message };
+            }
+        }
+
+        // Test Case 4: Search Facts - Changed to "cat" for more results
+        async function testSearchFacts() {
+            try {
+                const results = await CatFactsAPI.searchFacts('cat');
+                
+                if (Array.isArray(results) && results.length > 0) {
+                    return {
+                        pass: true,
+                        message: `Found ${results.length} facts containing "cat"\nExample: "${results[0].text.substring(0, 80)}..."`
+                    };
+                } else {
+                    return { pass: false, message: 'No results found for "cat"' };
+                }
+            } catch (error) {
+                return { pass: false, message: error.message };
+            }
+        }
+
+        // Test Case 5: Invalid Amount
+        async function testInvalidAmount() {
+            try {
+                await CatFactsAPI.getMultipleFacts(1000);
+                return { pass: false, message: 'Should have thrown an error for amount > 500' };
+            } catch (error) {
+                if (error.message.includes('between 1 and 500')) {
+                    return {
+                        pass: true,
+                        message: `Correctly handled invalid amount:\n"${error.message}"`
+                    };
+                } else {
+                    return { pass: false, message: `Wrong error: ${error.message}` };
+                }
+            }
+        }
+
+        // Test Case 6: Empty Search
+        async function testEmptySearch() {
+            try {
+                await CatFactsAPI.searchFacts('');
+                return { pass: false, message: 'Should have thrown an error for empty search' };
+            } catch (error) {
+                if (error.message.includes('cannot be empty')) {
+                    return {
+                        pass: true,
+                        message: `Correctly handled empty search:\n"${error.message}"`
+                    };
+                } else {
+                    return { pass: false, message: `Wrong error: ${error.message}` };
+                }
+            }
+        }
+
+        // Test Case 7: No Results
+        async function testNoResults() {
+            try {
+                await CatFactsAPI.searchFacts('xyzzzzinvalidkeyword123');
+                return { pass: false, message: 'Should have thrown an error for no results' };
+            } catch (error) {
+                if (error.message.includes('No facts found')) {
+                    return {
+                        pass: true,
+                        message: `Correctly handled no results:\n"${error.message}"`
+                    };
+                } else {
+                    return { pass: false, message: `Wrong error: ${error.message}` };
+                }
+            }
+        }
+
+        // Test Case 8: Fact Validation - FIXED logic
+        async function testFactValidation() {
+            const validFact = { text: 'Cats sleep 70% of their lives', _id: '123' };
+            const invalidFact1 = { text: '', _id: '456' }; // Empty text
+            const invalidFact2 = { _id: '789' }; // Missing text property
+            const invalidFact3 = null; // Null value
+            
+            const test1 = CatFactsAPI.validateFact(validFact) === true;
+            const test2 = CatFactsAPI.validateFact(invalidFact1) === false;
+            const test3 = CatFactsAPI.validateFact(invalidFact2) === false;
+            const test4 = CatFactsAPI.validateFact(invalidFact3) === false;
+            
+            if (test1 && test2 && test3 && test4) {
+                return {
+                    pass: true,
+                    message: 'All validation tests passed:\n✅ Valid fact recognized\n✅ Empty text rejected\n✅ Missing text rejected\n✅ Null value rejected'
+                };
+            } else {
+                return {
+                    pass: false,
+                    message: `Validation failures:\nValid fact (should be true): ${test1}\nEmpty text (should be false): ${test2}\nMissing text (should be false): ${test3}\nNull value (should be false): ${test4}`
+                };
+            }
+        }
+
+        /**
+         * Update test summary
+         */
+        function updateSummary() {
+            document.getElementById('passedTests').textContent = testResults.passed;
+            document.getElementById('failedTests').textContent = testResults.failed;
+        }
+
+        console.log('🐱 Cat Facts Test Suite loaded!');
+    </script>
+</body>
+</html>
